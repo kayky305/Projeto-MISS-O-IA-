@@ -1,0 +1,32 @@
+// Função responsável por processar a escolha do jogador
+function tomarDecisao(opcao) {
+    const caixaResultado = document.getElementById('resultado');
+    const painelBotoes = document.getElementById('painel-botoes');
+    const btnReiniciar = document.getElementById('btn-reiniciar');
+
+    // Oculta os botões de opção após a escolha
+    painelBotoes.style.display = 'none';
+
+    // Lógica da missão
+    if (opcao === 1) {
+        caixaResultado.className = "resultado sucesso";
+        caixaResultado.innerHTML = "<strong>Missão Cumprida!</strong><br>Com dados variados e validados, a IA aprendeu com precisão e sem vícios de dados.";
+    } else if (opcao === 2) {
+        caixaResultado.className = "resultado erro";
+        caixaResultado.innerHTML = "<strong>Falha na Missão!</strong><br>Dados sem verificação geraram respostas incorretas e tendenciosas no sistema.";
+    } else {
+        caixaResultado.className = "resultado erro";
+        caixaResultado.innerHTML = "<strong>Falha na Missão!</strong><br>Uma IA precisa de dados de qualidade para aprender; sem eles, o sistema não funciona.";
+    }
+
+    // Exibe a resposta e o botão de reiniciar
+    caixaResultado.style.display = 'block';
+    btnReiniciar.style.display = 'block';
+}
+
+// Função para reiniciar a missão
+function reiniciarMissao() {
+    document.getElementById('resultado').style.display = 'none';
+    document.getElementById('painel-botoes').style.display = 'flex';
+    document.getElementById('btn-reiniciar').style.display = 'none';
+}
